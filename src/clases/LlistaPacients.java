@@ -104,7 +104,19 @@ public class LlistaPacients implements Serializable {
      * @return true si s'ha trobat el pacient, false si no
      */
     public boolean assignarGrau(String codi) {
-        // TODO
+        int i = 0;
+        boolean trobat = false;
+        while (i < nElem && !trobat) {
+            if (llista[i].getCodi().equalsIgnoreCase(codi)) {
+                trobat = true;
+            } else {
+                i++;
+            }
+        }
+        if (trobat) {
+            llista[i].assignarGrauUrgencia();
+            return true;
+        }
         return false;
     }
 
@@ -114,7 +126,9 @@ public class LlistaPacients implements Serializable {
      * @param x punts a sumar
      */
     public void incrementarUrgencia(double x) {
-        // TODO
+        for (int i = 0; i < nElem; i++) {
+            llista[i].incrementarUrgencia(x);
+        }
     }
 
     /**
@@ -124,8 +138,17 @@ public class LlistaPacients implements Serializable {
      * @return el pacient tret, o null si la llista és buida
      */
     public Pacient treureMesUrgent() {
-        // TODO
-        return null;
+        if (nElem == 0) {
+            return null;
+        }
+        int posMax = 0;
+        for (int i = 1; i < nElem; i++) {
+            // '>' estricte: si hi ha empat, es queda amb el que ja hi havia (arribà abans)
+            if (llista[i].getGrauUrgencia() > llista[posMax].getGrauUrgencia()) {
+                posMax = i;
+            }
+        }
+        return eliminar(llista[posMax].getCodi());
     }
 
     /**
@@ -136,8 +159,13 @@ public class LlistaPacients implements Serializable {
      * @return nombre de pacients de l'especialitat
      */
     public int comptarEspecialitat(String especialitat) {
-        // TODO
-        return 0;
+        int comptador = 0;
+        for (int i = 0; i < nElem; i++) {
+            if (llista[i].getEspecialitat().equalsIgnoreCase(especialitat)) {
+                comptador++;
+            }
+        }
+        return comptador;
     }
 
     /**
@@ -148,8 +176,15 @@ public class LlistaPacients implements Serializable {
      * @return el grau més alt, o -1 si no hi ha cap pacient d'aquesta especialitat
      */
     public double maxUrgenciaEspecialitat(String especialitat) {
-        // TODO
-        return -1;
+        double max = -1;
+        for (int i = 0; i < nElem; i++) {
+            if (llista[i].getEspecialitat().equalsIgnoreCase(especialitat)) {
+                if (llista[i].getGrauUrgencia() > max) {
+                    max = llista[i].getGrauUrgencia();
+                }
+            }
+        }
+        return max;
     }
 
     /**
@@ -158,8 +193,13 @@ public class LlistaPacients implements Serializable {
      * @return nombre de pacients amb al·lèrgia
      */
     public int comptarAlergies() {
-        // TODO
-        return 0;
+        int comptador = 0;
+        for (int i = 0; i < nElem; i++) {
+            if (llista[i].getAlergia()) {
+                comptador++;
+            }
+        }
+        return comptador;
     }
 
     /**
@@ -168,8 +208,16 @@ public class LlistaPacients implements Serializable {
      * @return nombre de pacients amb diabetis gestacional
      */
     public int comptarDiabetisGestacional() {
-        // TODO
-        return 0;
+        int comptador = 0;
+        for (int i = 0; i < nElem; i++) {
+            if (llista[i] instanceof PacientGinecologia) {
+                PacientGinecologia g = (PacientGinecologia) llista[i];
+                if (g.getDiabetisGestacional()) {
+                    comptador++;
+                }
+            }
+        }
+        return comptador;
     }
 
     /**
@@ -180,8 +228,16 @@ public class LlistaPacients implements Serializable {
      * @return nombre de pacients de cardiologia amb més de x minuts
      */
     public int comptarCardiologiaMesMinuts(int x) {
-        // TODO
-        return 0;
+        int comptador = 0;
+        for (int i = 0; i < nElem; i++) {
+            if (llista[i] instanceof PacientCardiologia) {
+                PacientCardiologia c = (PacientCardiologia) llista[i];
+                if (c.getMinutsSimptomes() > x) {
+                    comptador++;
+                }
+            }
+        }
+        return comptador;
     }
 
 }
