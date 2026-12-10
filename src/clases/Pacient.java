@@ -1,4 +1,8 @@
 package src.clases;
+
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 
 /**
@@ -12,7 +16,6 @@ public abstract class Pacient implements Serializable {
     private int edat;
     private boolean alergia;
     private double grauUrgencia;
-//metode copia abstracta 
 
 
     /**
@@ -144,6 +147,40 @@ public abstract class Pacient implements Serializable {
      * @return el nom de l'especialitat
      */
     public abstract String getEspecialitat();
+
+
+    /**
+     * Retorna les dades del pacient en una sola línia, amb el mateix format
+     * que el fitxer de text d'entrada (camps separats per ';').
+     *
+     * @return línia amb les dades del pacient
+     */
+    public abstract String toLiniaFitxer();
+
+
+    /**
+     * Retorna la part comuna de la línia de fitxer: codi;nom;edat;alergia.
+     * Les subclasses la fan servir a toLiniaFitxer().
+     *
+     * @return dades comunes separades per ';'
+     */
+    protected String dadesComunsFitxer() {
+        return codi + ";" + nom + ";" + edat + ";" + alergia;
+    }
+
+
+    /**
+     * Afegeix les dades del pacient al final d'un fitxer de text, juntament
+     * amb el seu grau d'urgència. Si el fitxer no existeix, el crea.
+     *
+     * @param nomFitxer nom (camí) del fitxer de text
+     * @throws IOException si hi ha un error en escriure el fitxer
+     */
+    public void guardarEnFitxer(String nomFitxer) throws IOException {
+        PrintWriter sortida = new PrintWriter(new FileWriter(nomFitxer, true)); // true: afegir al final
+        sortida.println(toLiniaFitxer() + ";grau=" + grauUrgencia);
+        sortida.close();
+    }
 
 
 }

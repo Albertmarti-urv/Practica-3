@@ -65,4 +65,16 @@ public class PacientAltres extends Pacient {
     }
 
 
+    /**
+     * Retorna les dades del pacient en el format del fitxer de text:
+     * A;codi;nom;edat;alergia;descripcio.
+     *
+     * @return línia amb les dades del pacient
+     */
+    @Override
+    public String toLiniaFitxer() {
+        return "A;" + dadesComunsFitxer() + ";" + descripcio;
+    }
+
+
 }

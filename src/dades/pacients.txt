@@ -7,3 +7,8 @@ C;U006;Jordi Ferrer;72;true;45
 T;U007;Anna Costa;17;false;turmell dret
 A;U008;Pau Serra;35;false;febre alta i tos
 A;U009;Tung Tung Tung Sahur;67;true;no le toca el token
+C;U010;Rosa Martí;58;false;10
+G;U011;Clara Vila;34;false;true;true
+T;U012;Marc Prat;23;false;genoll esquerre
+A;U013;Sergi Font;80;true;mareig i confusió
+C;U014;Teresa Bosch;65;true;3

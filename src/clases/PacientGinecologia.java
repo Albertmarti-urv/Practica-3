@@ -87,4 +87,16 @@ public class PacientGinecologia extends Pacient {
     }
 
 
+    /**
+     * Retorna les dades del pacient en el format del fitxer de text:
+     * G;codi;nom;edat;alergia;primerFill;diabetis.
+     *
+     * @return línia amb les dades del pacient
+     */
+    @Override
+    public String toLiniaFitxer() {
+        return "G;" + dadesComunsFitxer() + ";" + primerFill + ";" + diabetisGestacional;
+    }
+
+
 }

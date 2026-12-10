@@ -67,4 +67,16 @@ public class PacientCardiologia extends Pacient {
     }
 
 
+    /**
+     * Retorna les dades del pacient en el format del fitxer de text:
+     * C;codi;nom;edat;alergia;minuts.
+     *
+     * @return línia amb les dades del pacient
+     */
+    @Override
+    public String toLiniaFitxer() {
+        return "C;" + dadesComunsFitxer() + ";" + minutsSimptomes;
+    }
+
+
 }
