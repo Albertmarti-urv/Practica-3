@@ -65,4 +65,16 @@ public class PacientTraumatologia extends Pacient {
     }
 
 
+    /**
+     * Retorna les dades del pacient en el format del fitxer de text:
+     * T;codi;nom;edat;alergia;zona.
+     *
+     * @return línia amb les dades del pacient
+     */
+    @Override
+    public String toLiniaFitxer() {
+        return "T;" + dadesComunsFitxer() + ";" + zonaLesio;
+    }
+
+
 }
