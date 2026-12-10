@@ -12,6 +12,7 @@ public abstract class Pacient implements Serializable {
     private int edat;
     private boolean alergia;
     private double grauUrgencia;
+//metode copia abstracta 
 
 
     /**

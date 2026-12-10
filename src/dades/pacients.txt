@@ -6,3 +6,4 @@ G;U005;Núria Soler;27;true;true;false
 C;U006;Jordi Ferrer;72;true;45
 T;U007;Anna Costa;17;false;turmell dret
 A;U008;Pau Serra;35;false;febre alta i tos
+A;U009;Tung Tung Tung Sahur;67;true;no le toca el token

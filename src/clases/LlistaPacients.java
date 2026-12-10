@@ -68,7 +68,7 @@ public class LlistaPacients implements Serializable {
             return false;
         }
 
-        llista[nElem] = p;
+        llista[nElem] = p; //p.copia()
         nElem++;
         return true;
     }
