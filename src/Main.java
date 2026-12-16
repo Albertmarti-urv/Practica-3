@@ -23,14 +23,13 @@ public class Main {
     static final int CAPACITAT = 30;
 
     /** Fitxer de text amb pacients de prova. */
-    static final String FITXER_TEXT = "src/dades/pacients.txt";
+    static final String FITXER_TEXT = "./dades/pacients.txt";
 
     /** Fitxer de text on es guarden els pacients que passen a tractament. */
-    static final String FITXER_ATESOS = "src/dades/atesos.txt";
+    static final String FITXER_ATESOS = "./dades/atesos.txt";
 
     /** Fitxer serialitzat amb tota la sala. */
-    static final String FITXER_SERIALITZAT = "src/dades/sala.dat";
-
+    static final String FITXER_SERIALITZAT = "./dades/sala.dat";
 
     /**
      * Mètode principal: crea la sala d'espera i mostra el menú fins que
@@ -86,8 +85,7 @@ public class Main {
             }
         }
         teclat.close();
-    }
-
+    } // try-catch
 
     /**
      * Mostra les opcions del menú principal per pantalla.
@@ -106,7 +104,6 @@ public class Main {
         System.out.println("10. Sortir del programa.");
     }
 
-
     /**
      * Demana per teclat les dades d'un pacient nou, el crea segons la seva
      * especialitat i l'afegeix a la llista. Si la sala és plena, captura
@@ -115,6 +112,11 @@ public class Main {
      * @param llista llista de pacients de la sala d'espera
      */
     public static void afegirPacient(LlistaPacients llista) {
+        if (llista.salaPlena()) {
+            System.out.println("La sala està plena");
+            return;
+        }
+
         System.out.print("Codi: ");
         String codi = teclat.nextLine();
         if (llista.conteCodi(codi)) {
@@ -123,29 +125,28 @@ public class Main {
         }
         System.out.print("Nom: ");
         String nom = teclat.nextLine();
-        int edat = llegirEnter("Edat: ");
-        System.out.print("Té al·lèrgia a algun medicament? (s/n): ");
-        boolean alergia = teclat.nextLine().equalsIgnoreCase("s");
+        int edat = llegirMinMax("Edat: ", 0, 120);
+
+        boolean alergia = llegirSiNo("Té al·lèrgia a algun medicament? (s/n): ");
 
         System.out.println("Especialitat: 1. Ginecologia  2. Traumatologia  3. Cardiologia  4. Altres");
-        int tipus = llegirEnter("Tria l'especialitat: ");
+        int tipus = llegirMinMax("Tria l'especialitat: ", 1, 4);
 
         Pacient p;
         switch (tipus) {
             case 1:
-                System.out.print("És el primer fill? (s/n): ");
-                boolean primerFill = teclat.nextLine().equalsIgnoreCase("s");
-                System.out.print("Té diabetis gestacional? (s/n): ");
-                boolean diabetis = teclat.nextLine().equalsIgnoreCase("s");
+                boolean primerFill = llegirSiNo("És el primer fill? (s/n):");
+                boolean diabetis = llegirSiNo("Té diabetis gestacional? (s/n):");
                 p = new PacientGinecologia(codi, nom, edat, alergia, primerFill, diabetis);
                 break;
             case 2:
+
                 System.out.print("Zona del cos on té la lesió: ");
                 String zona = teclat.nextLine();
                 p = new PacientTraumatologia(codi, nom, edat, alergia, zona);
                 break;
             case 3:
-                int minuts = llegirEnter("Minuts des de l'inici dels símptomes: ");
+                int minuts = llegirMinMax("Minuts des de l'inici dels símptomes: ", 0, 1440); // 1440 minuts = 24 hores
                 p = new PacientCardiologia(codi, nom, edat, alergia, minuts);
                 break;
             case 4:
@@ -166,7 +167,6 @@ public class Main {
         }
     }
 
-
     /**
      * Demana el codi d'un pacient i li assigna el grau d'urgència (cribratge).
      *
@@ -182,7 +182,6 @@ public class Main {
         }
     }
 
-
     /**
      * Demana quants punts cal sumar i els suma al grau d'urgència de tots
      * els pacients que ja tenen grau assignat.
@@ -194,7 +193,6 @@ public class Main {
         llista.incrementarUrgencia(x);
         System.out.println("S'han sumat " + x + " punts als pacients amb grau assignat.");
     }
-
 
     /**
      * Treu de la sala el pacient més urgent, el mostra per pantalla i guarda
@@ -217,7 +215,6 @@ public class Main {
         }
     }
 
-
     /**
      * Guarda tota la sala en el fitxer serialitzat.
      *
@@ -232,7 +229,6 @@ public class Main {
         }
     }
 
-
     /**
      * Carrega la sala del fitxer serialitzat.
      *
@@ -241,10 +237,12 @@ public class Main {
     public static LlistaPacients carregarSerialitzat() {
         try {
             LlistaPacients carregada = LlistaPacients.carregarSerialitzat(FITXER_SERIALITZAT);
-            System.out.println("Sala carregada de " + FITXER_SERIALITZAT + " (" + carregada.getNumElem() + " pacients).");
+            System.out
+                    .println("Sala carregada de " + FITXER_SERIALITZAT + " (" + carregada.getNumElem() + " pacients).");
             return carregada;
         } catch (FileNotFoundException e) {
-            System.out.println("No existeix el fitxer " + FITXER_SERIALITZAT + ". Primer cal guardar la sala (opció 5).");
+            System.out
+                    .println("No existeix el fitxer " + FITXER_SERIALITZAT + ". Primer cal guardar la sala (opció 5).");
         } catch (IOException e) {
             System.out.println("Error en llegir el fitxer: " + e.getMessage());
         } catch (ClassNotFoundException e) {
@@ -252,7 +250,6 @@ public class Main {
         }
         return null;
     }
-
 
     /**
      * Demana el nom d'un fitxer de text (per defecte el de proves), n'afegeix
@@ -282,7 +279,6 @@ public class Main {
         }
     }
 
-
     /**
      * Mostra per pantalla tots els pacients de la sala, o un missatge si és buida.
      *
@@ -296,55 +292,63 @@ public class Main {
         }
     }
 
-
     /**
-     * Mostra el submenú de consultes i executa la consulta triada.
+     * Mostra el submenú de consultes repetidament i executa la consulta triada
+     * fins que l'usuari tria tornar al menú principal.
      *
      * @param llista llista de pacients de la sala d'espera
      */
     public static void consultes(LlistaPacients llista) {
-        System.out.println("\n--- CONSULTES ---");
-        System.out.println("1. Quants pacients hi ha d'una especialitat.");
-        System.out.println("2. Grau d'urgència més alt d'una especialitat.");
-        System.out.println("3. Quants pacients tenen al·lèrgies.");
-        System.out.println("4. Quantes dones tenen diabetis gestacional.");
-        System.out.println("5. Quants pacients de cardiologia porten més de x minuts amb símptomes.");
-        int opcio = llegirEnter("Tria una consulta: ");
+        boolean tornar = false;
 
-        switch (opcio) {
-            case 1:
-                String esp1 = llegirEspecialitat();
-                if (esp1 != null) {
-                    System.out.println("Hi ha " + llista.comptarEspecialitat(esp1) + " pacients de " + esp1 + ".");
-                }
-                break;
-            case 2:
-                String esp2 = llegirEspecialitat();
-                if (esp2 != null) {
-                    double max = llista.maxUrgenciaEspecialitat(esp2);
-                    if (max == -1) {
-                        System.out.println("No hi ha cap pacient de " + esp2 + " amb grau assignat.");
-                    } else {
-                        System.out.println("El grau d'urgència més alt de " + esp2 + " és " + max + ".");
+        while (!tornar) {
+            System.out.println("\n--- CONSULTES ---");
+            System.out.println("1. Quants pacients hi ha d'una especialitat.");
+            System.out.println("2. Grau d'urgència més alt d'una especialitat.");
+            System.out.println("3. Quants pacients tenen al·lèrgies.");
+            System.out.println("4. Quantes dones tenen diabetis gestacional.");
+            System.out.println("5. Quants pacients de cardiologia porten més de x minuts amb símptomes.");
+            System.out.println("6. Tornar al menú principal.");
+            int opcio = llegirEnter("Tria una consulta: ");
+
+            switch (opcio) {
+                case 1:
+                    String esp1 = llegirEspecialitat();
+                    if (esp1 != null) {
+                        System.out.println("Hi ha " + llista.comptarEspecialitat(esp1) + " pacients de " + esp1 + ".");
                     }
-                }
-                break;
-            case 3:
-                System.out.println("Hi ha " + llista.comptarAlergies() + " pacients amb al·lèrgies.");
-                break;
-            case 4:
-                System.out.println("Hi ha " + llista.comptarDiabetisGestacional() + " dones amb diabetis gestacional.");
-                break;
-            case 5:
-                int x = llegirEnter("Minuts (x): ");
-                System.out.println("Hi ha " + llista.comptarCardiologiaMesMinuts(x)
-                        + " pacients de cardiologia amb més de " + x + " minuts.");
-                break;
-            default:
-                System.out.println("Consulta no vàlida.");
+                    break;
+                case 2:
+                    String esp2 = llegirEspecialitat();
+                    if (esp2 != null) {
+                        double max = llista.maxUrgenciaEspecialitat(esp2);
+                        if (max == -1) {
+                            System.out.println("No hi ha cap pacient de " + esp2 + " amb grau assignat.");
+                        } else {
+                            System.out.println("El grau d'urgència més alt de " + esp2 + " és " + max + ".");
+                        }
+                    }
+                    break;
+                case 3:
+                    System.out.println("Hi ha " + llista.comptarAlergies() + " pacients amb al·lèrgies.");
+                    break;
+                case 4:
+                    System.out.println(
+                            "Hi ha " + llista.comptarDiabetisGestacional() + " dones amb diabetis gestacional.");
+                    break;
+                case 5:
+                    int x = llegirEnter("Minuts (x): ");
+                    System.out.println("Hi ha " + llista.comptarCardiologiaMesMinuts(x)
+                            + " pacients de cardiologia amb més de " + x + " minuts.");
+                    break;
+                case 6:
+                    tornar = true;
+                    break;
+                default:
+                    System.out.println("Consulta no vàlida.");
+            }
         }
     }
-
 
     /**
      * Demana a l'usuari que triï una especialitat.
@@ -353,18 +357,21 @@ public class Main {
      */
     public static String llegirEspecialitat() {
         System.out.println("Especialitat: 1. Ginecologia  2. Traumatologia  3. Cardiologia  4. Altres");
-        int tipus = llegirEnter("Tria l'especialitat: ");
+        int tipus = llegirMinMax("Tria l'especialitat: ", 1, 4);
         switch (tipus) {
-            case 1: return "Ginecologia";
-            case 2: return "Traumatologia";
-            case 3: return "Cardiologia";
-            case 4: return "Altres";
+            case 1:
+                return "Ginecologia";
+            case 2:
+                return "Traumatologia";
+            case 3:
+                return "Cardiologia";
+            case 4:
+                return "Altres";
             default:
                 System.out.println("Especialitat no vàlida.");
                 return null;
         }
     }
-
 
     /**
      * Llegeix un número enter per teclat. Si l'usuari no escriu un número,
@@ -384,6 +391,52 @@ public class Main {
         }
     }
 
+    /**
+     * Llegeix un enter i comprova que estigui dins el rang indicat.
+     *
+     * @param missatge text que es mostra per demanar el número
+     * @param min      valor mínim permès
+     * @param max      valor màxim permès
+     * @return el número enter vàlid introduït per l'usuari
+     */
+    public static int llegirMinMax(String missatge, int min, int max) {
+
+        int num = 0;
+        boolean correcte = false;
+        while (correcte == false) {
+            num = llegirEnter(missatge);
+            if (num >= min && num <= max) {
+                correcte = true;
+
+            } else {
+                System.out.println("El número no és vàlid, ha d'estar entre " + min + " i " + max + "\n");
+            }
+        }
+        return num;
+    }
+
+    /**
+     * Mostra una pregunta a l'usuari i llegeix una resposta afirmativa (s) o
+     * negativa (n).
+     * Repeteix la pregunta fins que s'introdueix un valor vàlid.
+     *
+     * @param missatge El text de la pregunta que es mostrarà per pantalla.
+     * @return true si l'usuari respon "s" (o "S"), false si respon "n" (o "N").
+     */
+    public static boolean llegirSiNo(String missatge) {
+        while (true) {
+            System.out.print(missatge);
+            String resposta = teclat.nextLine().trim().toLowerCase();
+
+            if (resposta.equals("s")) {
+                return true;
+            } else if (resposta.equals("n")) {
+                return false;
+            } else {
+                System.out.println("Cal respondre s o n.");
+            }
+        }
+    }
 
     /**
      * Llegeix un número real per teclat (accepta punt o coma decimal). Si
@@ -402,6 +455,5 @@ public class Main {
             }
         }
     }
-
 
 }

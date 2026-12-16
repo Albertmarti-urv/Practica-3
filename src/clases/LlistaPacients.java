@@ -75,10 +75,9 @@ public class LlistaPacients implements Serializable {
             // La sala ja és plena, no es pot afegir el pacient
             throw new SalaPlenaException(llista.length);
         }
-        llista[nElem] = p;
+        llista[nElem] = p;// .copia
         nElem++;
     }
-
 
     /**
      * Comprova si ja hi ha un pacient amb el codi indicat.
@@ -265,8 +264,6 @@ public class LlistaPacients implements Serializable {
         return comptador;
     }
 
-
-
     /**
      * Guarda tota la llista (amb tots els pacients) en un fitxer serialitzat.
      *
@@ -278,7 +275,6 @@ public class LlistaPacients implements Serializable {
         sortida.writeObject(this);
         sortida.close();
     }
-
 
     /**
      * Llegeix una llista de pacients d'un fitxer serialitzat.
@@ -297,7 +293,6 @@ public class LlistaPacients implements Serializable {
         return llegida;
     }
 
-
     /**
      * Afegeix a la llista els pacients d'un fitxer de text. Cada línia té el
      * format tipus;codi;nom;edat;alergia;dades pròpies, on el tipus és
@@ -308,7 +303,8 @@ public class LlistaPacients implements Serializable {
      * @return nombre de línies que no s'han pogut afegir perquè eren incorrectes
      * @throws FileNotFoundException si el fitxer no existeix
      * @throws SalaPlenaException    si la sala s'omple abans d'acabar el fitxer
-     *                               (els pacients llegits fins aquell moment hi queden)
+     *                               (els pacients llegits fins aquell moment hi
+     *                               queden)
      */
     public int carregarFitxerText(String nomFitxer) throws FileNotFoundException, SalaPlenaException {
         Scanner fitxer = new Scanner(new File(nomFitxer), "UTF-8");
@@ -330,7 +326,6 @@ public class LlistaPacients implements Serializable {
         }
         return incorrectes;
     }
-
 
     /**
      * Crea un pacient a partir d'una línia del fitxer de text.
@@ -366,5 +361,15 @@ public class LlistaPacients implements Serializable {
         }
     }
 
-
+   /**
+ * Comprova si la sala d'espera està plena.
+ *
+ * @return true si la sala ha arribat a la seva capacitat màxima, false en cas contrari
+ */
+public boolean salaPlena() {
+    if (nElem == llista.length) {
+        return true;
+    }
+    return false;
+}
 }
