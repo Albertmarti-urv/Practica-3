@@ -17,19 +17,20 @@ import src.clases.SalaPlenaException;
  * Mostra el menú i s'ocupa només de l'entrada/sortida amb l'usuari.
  */
 public class Main {
-    static Scanner teclat = new Scanner(System.in);
+    /** Lector de teclat compartit per tot el programa. */
+    private static final Scanner teclat = new Scanner(System.in);
 
     /** Capacitat de la sala d'espera. */
-    static final int CAPACITAT = 30;
+    private static final int CAPACITAT = 30;
 
     /** Fitxer de text amb pacients de prova. */
-    static final String FITXER_TEXT = "./dades/pacients.txt";
+    private static final String FITXER_TEXT = "./dades/pacients.txt";
 
     /** Fitxer de text on es guarden els pacients que passen a tractament. */
-    static final String FITXER_ATESOS = "./dades/atesos.txt";
+    private static final String FITXER_ATESOS = "./dades/atesos.txt";
 
     /** Fitxer serialitzat amb tota la sala. */
-    static final String FITXER_SERIALITZAT = "./dades/sala.dat";
+    private static final String FITXER_SERIALITZAT = "./dades/sala.dat";
 
     /**
      * Mètode principal: crea la sala d'espera i mostra el menú fins que
@@ -85,12 +86,12 @@ public class Main {
             }
         }
         teclat.close();
-    } // try-catch
+    }
 
     /**
      * Mostra les opcions del menú principal per pantalla.
      */
-    public static void mostrarMenu() {
+    private static void mostrarMenu() {
         System.out.println("\n--- MENÚ PRINCIPAL ---");
         System.out.println("1. Afegir un nou pacient a la sala d'espera.");
         System.out.println("2. Assignar el grau d'urgència a un pacient (cribratge).");
@@ -106,14 +107,16 @@ public class Main {
 
     /**
      * Demana per teclat les dades d'un pacient nou, el crea segons la seva
-     * especialitat i l'afegeix a la llista. Si la sala és plena, captura
-     * l'excepció i mostra un missatge.
+     * especialitat i l'afegeix a la llista. Abans de demanar les dades
+     * comprova si la sala és plena i, si ho és, avisa i no demana res. Si
+     * igualment la llista llança l'excepció de sala plena, la captura i
+     * mostra el missatge.
      *
      * @param llista llista de pacients de la sala d'espera
      */
-    public static void afegirPacient(LlistaPacients llista) {
+    private static void afegirPacient(LlistaPacients llista) {
         if (llista.salaPlena()) {
-            System.out.println("La sala està plena");
+            System.out.println("La sala està plena.");
             return;
         }
 
@@ -135,12 +138,11 @@ public class Main {
         Pacient p;
         switch (tipus) {
             case 1:
-                boolean primerFill = llegirSiNo("És el primer fill? (s/n):");
-                boolean diabetis = llegirSiNo("Té diabetis gestacional? (s/n):");
+                boolean primerFill = llegirSiNo("És el primer fill? (s/n): ");
+                boolean diabetis = llegirSiNo("Té diabetis gestacional? (s/n): ");
                 p = new PacientGinecologia(codi, nom, edat, alergia, primerFill, diabetis);
                 break;
             case 2:
-
                 System.out.print("Zona del cos on té la lesió: ");
                 String zona = teclat.nextLine();
                 p = new PacientTraumatologia(codi, nom, edat, alergia, zona);
@@ -172,7 +174,7 @@ public class Main {
      *
      * @param llista llista de pacients de la sala d'espera
      */
-    public static void assignarGrau(LlistaPacients llista) {
+    private static void assignarGrau(LlistaPacients llista) {
         System.out.print("Codi del pacient: ");
         String codi = teclat.nextLine();
         if (llista.assignarGrau(codi)) {
@@ -183,13 +185,14 @@ public class Main {
     }
 
     /**
-     * Demana quants punts cal sumar i els suma al grau d'urgència de tots
-     * els pacients que ja tenen grau assignat.
+     * Demana un increment positiu (o zero) per teclat i l'afegeix al grau
+     * d'urgència dels pacients que ja el tenen assignat, sense passar del
+     * màxim (5).
      *
      * @param llista llista de pacients de la sala d'espera
      */
-    public static void incrementarUrgencia(LlistaPacients llista) {
-        double x = llegirDouble("Punts a sumar a tots els pacients: ");
+    private static void incrementarUrgencia(LlistaPacients llista) {
+        double x = llegirDoubleMin("Introdueix l'increment d'urgència: ", 0.0);
         llista.incrementarUrgencia(x);
         System.out.println("S'han sumat " + x + " punts als pacients amb grau assignat.");
     }
@@ -200,7 +203,7 @@ public class Main {
      *
      * @param llista llista de pacients de la sala d'espera
      */
-    public static void treureMesUrgent(LlistaPacients llista) {
+    private static void treureMesUrgent(LlistaPacients llista) {
         Pacient p = llista.treureMesUrgent();
         if (p == null) {
             System.out.println("No hi ha cap pacient amb grau d'urgència assignat.");
@@ -220,7 +223,7 @@ public class Main {
      *
      * @param llista llista de pacients de la sala d'espera
      */
-    public static void guardarSerialitzat(LlistaPacients llista) {
+    private static void guardarSerialitzat(LlistaPacients llista) {
         try {
             llista.guardarSerialitzat(FITXER_SERIALITZAT);
             System.out.println("Sala guardada a " + FITXER_SERIALITZAT + " (" + llista.getNumElem() + " pacients).");
@@ -234,7 +237,7 @@ public class Main {
      *
      * @return la llista carregada, o null si no s'ha pogut carregar
      */
-    public static LlistaPacients carregarSerialitzat() {
+    private static LlistaPacients carregarSerialitzat() {
         try {
             LlistaPacients carregada = LlistaPacients.carregarSerialitzat(FITXER_SERIALITZAT);
             System.out
@@ -253,12 +256,12 @@ public class Main {
 
     /**
      * Demana el nom d'un fitxer de text (per defecte el de proves), n'afegeix
-     * els pacients a la sala i informa de
-     * quants s'han afegit i quantes línies eren incorrectes.
+     * els pacients a la sala i informa de quants s'han afegit i quantes
+     * línies eren incorrectes.
      *
      * @param llista llista de pacients de la sala d'espera
      */
-    public static void carregarFitxerText(LlistaPacients llista) {
+    private static void carregarFitxerText(LlistaPacients llista) {
         System.out.print("Nom del fitxer (Enter per a " + FITXER_TEXT + "): ");
         String nomFitxer = teclat.nextLine().trim();
         if (nomFitxer.isEmpty()) {
@@ -284,7 +287,7 @@ public class Main {
      *
      * @param llista llista de pacients de la sala d'espera
      */
-    public static void mostrarPacients(LlistaPacients llista) {
+    private static void mostrarPacients(LlistaPacients llista) {
         if (llista.getNumElem() == 0) {
             System.out.println("La sala d'espera és buida.");
         } else {
@@ -298,7 +301,7 @@ public class Main {
      *
      * @param llista llista de pacients de la sala d'espera
      */
-    public static void consultes(LlistaPacients llista) {
+    private static void consultes(LlistaPacients llista) {
         boolean tornar = false;
 
         while (!tornar) {
@@ -351,11 +354,14 @@ public class Main {
     }
 
     /**
-     * Demana a l'usuari que triï una especialitat.
+     * Demana a l'usuari que triï una especialitat. L'opció es llegeix amb
+     * llegirMinMax, que només accepta valors de 1 a 4, de manera que el cas
+     * default del switch només hi és perquè Java exigeix un retorn a totes
+     * les branques.
      *
      * @return el nom de l'especialitat triada, o null si l'opció no és vàlida
      */
-    public static String llegirEspecialitat() {
+    private static String llegirEspecialitat() {
         System.out.println("Especialitat: 1. Ginecologia  2. Traumatologia  3. Cardiologia  4. Altres");
         int tipus = llegirMinMax("Tria l'especialitat: ", 1, 4);
         switch (tipus) {
@@ -380,7 +386,7 @@ public class Main {
      * @param missatge text que es mostra abans de llegir
      * @return el número enter llegit
      */
-    public static int llegirEnter(String missatge) {
+    private static int llegirEnter(String missatge) {
         while (true) {
             System.out.print(missatge);
             try {
@@ -392,24 +398,23 @@ public class Main {
     }
 
     /**
-     * Llegeix un enter i comprova que estigui dins el rang indicat.
+     * Llegeix un enter i comprova que estigui dins el rang indicat. Si no hi
+     * és, el torna a demanar.
      *
      * @param missatge text que es mostra per demanar el número
      * @param min      valor mínim permès
      * @param max      valor màxim permès
      * @return el número enter vàlid introduït per l'usuari
      */
-    public static int llegirMinMax(String missatge, int min, int max) {
-
+    private static int llegirMinMax(String missatge, int min, int max) {
         int num = 0;
         boolean correcte = false;
-        while (correcte == false) {
+        while (!correcte) {
             num = llegirEnter(missatge);
             if (num >= min && num <= max) {
                 correcte = true;
-
             } else {
-                System.out.println("El número no és vàlid, ha d'estar entre " + min + " i " + max + "\n");
+                System.out.println("El número no és vàlid, ha d'estar entre " + min + " i " + max + ".");
             }
         }
         return num;
@@ -417,13 +422,13 @@ public class Main {
 
     /**
      * Mostra una pregunta a l'usuari i llegeix una resposta afirmativa (s) o
-     * negativa (n).
-     * Repeteix la pregunta fins que s'introdueix un valor vàlid.
+     * negativa (n), sense distingir majúscules i minúscules. Repeteix la
+     * pregunta fins que s'introdueix un valor vàlid.
      *
-     * @param missatge El text de la pregunta que es mostrarà per pantalla.
-     * @return true si l'usuari respon "s" (o "S"), false si respon "n" (o "N").
+     * @param missatge text de la pregunta que es mostra per pantalla
+     * @return true si l'usuari respon s, false si respon n
      */
-    public static boolean llegirSiNo(String missatge) {
+    private static boolean llegirSiNo(String missatge) {
         while (true) {
             System.out.print(missatge);
             String resposta = teclat.nextLine().trim().toLowerCase();
@@ -439,19 +444,37 @@ public class Main {
     }
 
     /**
-     * Llegeix un número real per teclat (accepta punt o coma decimal). Si
-     * l'usuari no escriu un número, captura l'excepció i el torna a demanar.
+     * Llegeix un número decimal per teclat comprovant que sigui un número vàlid
+     * i com a mínim min. Si el valor introduït és NaN o inferior a min, torna a
+     * demanar-lo.
+     *
+     * @param missatge text que es mostra a l'usuari
+     * @param min      valor mínim permès
+     * @return el número decimal llegit (>= min)
+     */
+    private static double llegirDoubleMin(String missatge, double min) {
+        double valor = llegirDouble(missatge);
+        while (Double.isNaN(valor) || valor < min) {
+            System.out.println("El número no és vàlid, ha de ser com a mínim " + min + ".");
+            valor = llegirDouble(missatge);
+        }
+        return valor;
+    }
+
+    /**
+     * Llegeix un número decimal per teclat (accepta punt o coma decimal).
+     * Si l'usuari no escriu un número, captura l'excepció i el torna a demanar.
      *
      * @param missatge text que es mostra abans de llegir
-     * @return el número real llegit
+     * @return el número decimal llegit
      */
-    public static double llegirDouble(String missatge) {
+    private static double llegirDouble(String missatge) {
         while (true) {
             System.out.print(missatge);
             try {
                 return Double.parseDouble(teclat.nextLine().trim().replace(',', '.'));
             } catch (NumberFormatException e) {
-                System.out.println("Cal escriure un número (per exemple 0.5).");
+                System.out.println("Cal escriure un número decimal (per exemple 0.5).");
             }
         }
     }

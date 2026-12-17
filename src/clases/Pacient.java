@@ -16,7 +16,7 @@ public abstract class Pacient implements Serializable {
     private int edat;
     private boolean alergia;
     private double grauUrgencia;
-
+    private static final double GRAU_MAXIM = 5.0;
 
     /**
      * Constructor de la classe Pacient.
@@ -35,7 +35,6 @@ public abstract class Pacient implements Serializable {
         this.grauUrgencia = -1;
     }
 
-
     /**
      * Retorna un String amb les dades comunes del pacient, amb salts de línia
      * i tabulacions.
@@ -50,7 +49,6 @@ public abstract class Pacient implements Serializable {
         return aux;
     }
 
-
     /**
      * Consulta el codi identificador del pacient.
      *
@@ -59,7 +57,6 @@ public abstract class Pacient implements Serializable {
     public String getCodi() {
         return codi;
     }
-
 
     /**
      * Consulta el nom del pacient.
@@ -70,7 +67,6 @@ public abstract class Pacient implements Serializable {
         return nom;
     }
 
-
     /**
      * Consulta l'edat del pacient.
      *
@@ -79,7 +75,6 @@ public abstract class Pacient implements Serializable {
     public int getEdat() {
         return edat;
     }
-
 
     /**
      * Indica si el pacient té al·lèrgia a algun medicament.
@@ -90,7 +85,6 @@ public abstract class Pacient implements Serializable {
         return alergia;
     }
 
-
     /**
      * Consulta el grau d'urgència del pacient.
      *
@@ -100,17 +94,19 @@ public abstract class Pacient implements Serializable {
         return grauUrgencia;
     }
 
-
     /**
      * Calcula el grau d'urgència del pacient: edat/20 més els punts extra
-     * de la seva especialitat.
+     * de la seva especialitat. El resultat es limita a 5 (el màxim del rang 0..5).
      *
-     * @return el grau d'urgència calculat
+     * @return el grau d'urgència calculat, com a màxim 5
      */
     public double calcularGrauUrgencia() {
-        return edat / 20.0 + puntsExtra();
+        double grau = edat / 20.0 + puntsExtra();
+        if (grau > GRAU_MAXIM) {
+            grau = GRAU_MAXIM;
+        }
+        return grau;
     }
-
 
     /**
      * Assigna al pacient el grau d'urgència calculat (moment del cribratge).
@@ -119,19 +115,21 @@ public abstract class Pacient implements Serializable {
         grauUrgencia = calcularGrauUrgencia();
     }
 
-
     /**
-     * Suma x punts al grau d'urgència del pacient, per simular que passa el temps.
-     * Si encara no té grau assignat, no fa res.
+     * Suma x punts al grau d'urgència dels pacients de la llista que tenen
+     * grau assignat, sense passar del grau màxim (5).
      *
      * @param x punts a sumar
      */
+
     public void incrementarUrgencia(double x) {
         if (grauUrgencia != -1) {
             grauUrgencia = grauUrgencia + x;
+            if (grauUrgencia > GRAU_MAXIM) {
+                grauUrgencia = GRAU_MAXIM;
+            }
         }
     }
-
 
     /**
      * Calcula els punts extra que l'especialitat suma al grau d'urgència.
@@ -140,14 +138,12 @@ public abstract class Pacient implements Serializable {
      */
     public abstract double puntsExtra();
 
-
     /**
      * Consulta el nom de l'especialitat del pacient.
      *
      * @return el nom de l'especialitat
      */
     public abstract String getEspecialitat();
-
 
     /**
      * Retorna les dades del pacient en una sola línia, amb el mateix format
@@ -156,7 +152,6 @@ public abstract class Pacient implements Serializable {
      * @return línia amb les dades del pacient
      */
     public abstract String toLiniaFitxer();
-
 
     /**
      * Retorna la part comuna de la línia de fitxer: codi;nom;edat;alergia.
@@ -167,7 +162,6 @@ public abstract class Pacient implements Serializable {
     protected String dadesComunsFitxer() {
         return codi + ";" + nom + ";" + edat + ";" + alergia;
     }
-
 
     /**
      * Afegeix les dades del pacient al final d'un fitxer de text, juntament
@@ -181,6 +175,5 @@ public abstract class Pacient implements Serializable {
         sortida.println(toLiniaFitxer() + ";grau=" + grauUrgencia);
         sortida.close();
     }
-
 
 }

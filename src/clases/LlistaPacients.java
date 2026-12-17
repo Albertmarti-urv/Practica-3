@@ -142,7 +142,8 @@ public class LlistaPacients implements Serializable {
     }
 
     /**
-     * Suma x punts al grau d'urgència de tots els pacients de la llista.
+     * Suma x punts al grau d'urgència dels pacients de la llista que tenen
+     * grau assignat, sense passar del grau màxim (5).
      *
      * @param x punts a sumar
      */
@@ -361,15 +362,16 @@ public class LlistaPacients implements Serializable {
         }
     }
 
-   /**
- * Comprova si la sala d'espera està plena.
- *
- * @return true si la sala ha arribat a la seva capacitat màxima, false en cas contrari
- */
-public boolean salaPlena() {
-    if (nElem == llista.length) {
-        return true;
+    /**
+     * Comprova si la sala d'espera està plena.
+     *
+     * @return true si la sala ha arribat a la seva capacitat màxima, false en cas
+     *         contrari
+     */
+    public boolean salaPlena() {
+        if (nElem == llista.length) {
+            return true;
+        }
+        return false;
     }
-    return false;
-}
 }
