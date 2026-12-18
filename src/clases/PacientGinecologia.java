@@ -8,7 +8,6 @@ public class PacientGinecologia extends Pacient {
     private boolean primerFill;
     private boolean diabetisGestacional;
 
-
     /**
      * Constructor de la classe PacientGinecologia.
      *
@@ -26,7 +25,6 @@ public class PacientGinecologia extends Pacient {
         this.diabetisGestacional = diabetisGestacional;
     }
 
-
     /**
      * Retorna un String amb les dades de la pacient.
      *
@@ -38,7 +36,6 @@ public class PacientGinecologia extends Pacient {
                 "\n\tDiabetis gestacional:" + diabetisGestacional;
     }
 
-
     /**
      * Indica si és el primer fill.
      *
@@ -48,7 +45,6 @@ public class PacientGinecologia extends Pacient {
         return primerFill;
     }
 
-
     /**
      * Indica si la pacient té diabetis gestacional.
      *
@@ -57,7 +53,6 @@ public class PacientGinecologia extends Pacient {
     public boolean getDiabetisGestacional() {
         return diabetisGestacional;
     }
-
 
     /**
      * Calcula els punts extra: 0.3 si és el primer fill i 0.5 si té
@@ -75,7 +70,6 @@ public class PacientGinecologia extends Pacient {
         return punts;
     }
 
-
     /**
      * Consulta el nom de l'especialitat.
      *
@@ -85,7 +79,6 @@ public class PacientGinecologia extends Pacient {
     public String getEspecialitat() {
         return "Ginecologia";
     }
-
 
     /**
      * Retorna les dades del pacient en el format del fitxer de text:
@@ -98,5 +91,18 @@ public class PacientGinecologia extends Pacient {
         return "G;" + dadesComunsFitxer() + ";" + primerFill + ";" + diabetisGestacional;
     }
 
+    /**
+     * Retorna una còpia del pacient amb les mateixes dades, inclòs el grau
+     * d'urgència.
+     *
+     * @return còpia del pacient
+     */
+    @Override
+    public Pacient copia() {
+        PacientGinecologia c = new PacientGinecologia(getCodi(), getNom(), getEdat(), getAlergia(), primerFill,
+                diabetisGestacional);
+        c.setGrauUrgencia(getGrauUrgencia());
+        return c;
+    }
 
 }

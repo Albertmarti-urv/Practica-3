@@ -6,7 +6,6 @@ package src.clases;
 public class PacientTraumatologia extends Pacient {
     private String zonaLesio;
 
-
     /**
      * Constructor de la classe PacientTraumatologia.
      *
@@ -21,7 +20,6 @@ public class PacientTraumatologia extends Pacient {
         this.zonaLesio = zonaLesio;
     }
 
-
     /**
      * Retorna un String amb les dades del pacient.
      *
@@ -32,7 +30,6 @@ public class PacientTraumatologia extends Pacient {
         return super.toString() + "\n\tZona de la lesió:" + zonaLesio;
     }
 
-
     /**
      * Consulta la zona del cos on el pacient té la lesió.
      *
@@ -41,7 +38,6 @@ public class PacientTraumatologia extends Pacient {
     public String getZonaLesio() {
         return zonaLesio;
     }
-
 
     /**
      * Traumatologia no suma punts extra al grau d'urgència.
@@ -53,7 +49,6 @@ public class PacientTraumatologia extends Pacient {
         return 0;
     }
 
-
     /**
      * Consulta el nom de l'especialitat.
      *
@@ -63,7 +58,6 @@ public class PacientTraumatologia extends Pacient {
     public String getEspecialitat() {
         return "Traumatologia";
     }
-
 
     /**
      * Retorna les dades del pacient en el format del fitxer de text:
@@ -76,5 +70,17 @@ public class PacientTraumatologia extends Pacient {
         return "T;" + dadesComunsFitxer() + ";" + zonaLesio;
     }
 
+    /**
+     * Retorna una còpia del pacient amb les mateixes dades, inclòs el grau
+     * d'urgència.
+     *
+     * @return còpia del pacient
+     */
+    @Override
+    public Pacient copia() {
+        PacientTraumatologia c = new PacientTraumatologia(getCodi(), getNom(), getEdat(), getAlergia(), zonaLesio);
+        c.setGrauUrgencia(getGrauUrgencia());
+        return c;
+    }
 
 }

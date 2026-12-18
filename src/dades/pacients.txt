@@ -10,34 +10,29 @@ A;U009;Tung Tung Tung Sahur;67;true;no le toca el token
 C;U010;Rosa Martí;58;false;10
 G;U011;Clara Vila;34;false;true;true
 T;U012;Marc Prat;23;false;genoll esquerre
+X;E01;Tipus Desconegut;40;false;res
+T;E02;Edat Text;quaranta;false;braç dret
+C;E03;Falten Camps;50
+C;E04;Minuts Text;50;false;molts
 A;U013;Sergi Font;80;true;mareig i confusió
 C;U014;Teresa Bosch;65;true;3
-G;U0001;Laia Puig;30;false;false;true
-T;U0002;Pere Mas;66;true;braç esquerre
-C;U0003;Joan Vidal;50;false;22
-A;U0004;Marta Roig;41;false;mal de cap fort des d'ahir
-G;U0005;Núria Soler;27;true;true;false
-C;U0006;Jordi Ferrer;72;true;45
-T;U0007;Anna Costa;17;false;turmell dret
-A;U0008;Pau Serra;35;false;febre alta i tos
-A;U0009;Tung Tung Tung Sahur;67;true;no le toca el token
-C;U0010;Rosa Martí;58;false;10
-G;U0011;Clara Vila;34;false;true;true
-T;U0012;Marc Prat;23;false;genoll esquerre
-A;U0013;Sergi Font;80;true;mareig i confusió
-C;U0014;Teresa Bosch;65;true;3
-G;U00001;Laia Puig;30;false;false;true
-T;U00002;Pere Mas;66;true;braç esquerre
-C;U00003;Joan Vidal;50;false;22
-A;U00004;Marta Roig;41;false;mal de cap fort des d'ahir
-G;U00005;Núria Soler;27;true;true;false
-C;U00006;Jordi Ferrer;72;true;45
-T;U00007;Anna Costa;17;false;turmell dret
-A;U00008;Pau Serra;35;false;febre alta i tos
-A;U00009;Tung Tung Tung Sahur;67;true;no le toca el token
-C;U00010;Rosa Martí;58;false;10
-G;U00011;Clara Vila;34;false;true;true
-T;U00012;Marc Prat;23;false;genoll esquerre
-A;U00013;Sergi Font;80;true;mareig i confusió
-C;U00014;Teresa Bosch;65;true;3
-
+A;U001;Codi Repetit;20;false;mal de panxa
+C;U015;Albert Riera;95;false;60
+A;U016;Montse Pons;81;true;pressió alta
+G;U017;Judit Camps;29;false;true;false
+T;U018;Oriol Sala;44;false;canell dret
+C;U019;Lluís Garcia;61;true;15
+A;U020;Eva Torres;19;false;reacció al·lèrgica
+G;U021;Mireia Gil;38;true;false;false
+T;U022;Arnau Bosch;12;false;clavícula
+C;U023;Carme Valls;77;false;30
+A;U024;Josep Ribas;55;false;dolor abdominal
+G;U025;Sílvia Mora;25;false;true;true
+T;U026;Quim Duran;70;true;maluc
+C;U027;Ramon Soler;48;false;5
+A;U028;Laura Mir;33;false;crisi d'ansietat
+T;U029;Gerard Pujol;36;false;espatlla
+A;U030;Pilar Font;88;true;caiguda a casa
+C;U031;Xavier Roca;53;false;12
+G;U032;Berta Coll;31;false;false;true
+ 

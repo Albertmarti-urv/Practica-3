@@ -109,6 +109,16 @@ public abstract class Pacient implements Serializable {
     }
 
     /**
+     * Modifica el grau d'urgència del pacient. Només el fan servir les
+     * subclasses, per copiar el grau d'urgència quan es fa una còpia.
+     *
+     * @param grauUrgencia nou grau d'urgència
+     */
+    protected void setGrauUrgencia(double grauUrgencia) {
+        this.grauUrgencia = grauUrgencia;
+    }
+
+    /**
      * Assigna al pacient el grau d'urgència calculat (moment del cribratge).
      */
     public void assignarGrauUrgencia() {
@@ -144,6 +154,15 @@ public abstract class Pacient implements Serializable {
      * @return el nom de l'especialitat
      */
     public abstract String getEspecialitat();
+
+    /**
+     * Retorna una còpia del pacient amb les mateixes dades, inclòs el grau
+     * d'urgència. La llista guarda i retorna còpies perquè ningú de fora pugui
+     * modificar els pacients que hi ha a dins.
+     *
+     * @return còpia del pacient
+     */
+    public abstract Pacient copia();
 
     /**
      * Retorna les dades del pacient en una sola línia, amb el mateix format

@@ -6,7 +6,6 @@ package src.clases;
 public class PacientAltres extends Pacient {
     private String descripcio;
 
-
     /**
      * Constructor de la classe PacientAltres.
      *
@@ -21,7 +20,6 @@ public class PacientAltres extends Pacient {
         this.descripcio = descripcio;
     }
 
-
     /**
      * Retorna un String amb les dades del pacient.
      *
@@ -32,7 +30,6 @@ public class PacientAltres extends Pacient {
         return super.toString() + "\n\tDescripció:" + descripcio;
     }
 
-
     /**
      * Consulta la breu explicació del pacient.
      *
@@ -41,7 +38,6 @@ public class PacientAltres extends Pacient {
     public String getDescripcio() {
         return descripcio;
     }
-
 
     /**
      * Aquesta especialitat no suma punts extra al grau d'urgència.
@@ -53,7 +49,6 @@ public class PacientAltres extends Pacient {
         return 0;
     }
 
-
     /**
      * Consulta el nom de l'especialitat.
      *
@@ -63,7 +58,6 @@ public class PacientAltres extends Pacient {
     public String getEspecialitat() {
         return "Altres";
     }
-
 
     /**
      * Retorna les dades del pacient en el format del fitxer de text:
@@ -76,5 +70,17 @@ public class PacientAltres extends Pacient {
         return "A;" + dadesComunsFitxer() + ";" + descripcio;
     }
 
+    /**
+     * Retorna una còpia del pacient amb les mateixes dades, inclòs el grau
+     * d'urgència.
+     *
+     * @return còpia del pacient
+     */
+    @Override
+    public Pacient copia() {
+        PacientAltres c = new PacientAltres(getCodi(), getNom(), getEdat(), getAlergia(), descripcio);
+        c.setGrauUrgencia(getGrauUrgencia());
+        return c;
+    }
 
 }

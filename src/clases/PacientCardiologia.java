@@ -7,7 +7,6 @@ package src.clases;
 public class PacientCardiologia extends Pacient {
     private int minutsSimptomes;
 
-
     /**
      * Constructor de la classe PacientCardiologia.
      *
@@ -22,7 +21,6 @@ public class PacientCardiologia extends Pacient {
         this.minutsSimptomes = minutsSimptomes;
     }
 
-
     /**
      * Retorna un String amb les dades del pacient.
      *
@@ -33,7 +31,6 @@ public class PacientCardiologia extends Pacient {
         return super.toString() + "\n\tMinuts des dels símptomes:" + minutsSimptomes;
     }
 
-
     /**
      * Consulta els minuts des de l'inici dels símptomes.
      *
@@ -42,7 +39,6 @@ public class PacientCardiologia extends Pacient {
     public int getMinutsSimptomes() {
         return minutsSimptomes;
     }
-
 
     /**
      * Calcula els punts extra: 0.1 per cada 5 minuts des de l'inici dels
@@ -55,7 +51,6 @@ public class PacientCardiologia extends Pacient {
         return (minutsSimptomes / 5) * 0.1;
     }
 
-
     /**
      * Consulta el nom de l'especialitat.
      *
@@ -65,7 +60,6 @@ public class PacientCardiologia extends Pacient {
     public String getEspecialitat() {
         return "Cardiologia";
     }
-
 
     /**
      * Retorna les dades del pacient en el format del fitxer de text:
@@ -78,5 +72,17 @@ public class PacientCardiologia extends Pacient {
         return "C;" + dadesComunsFitxer() + ";" + minutsSimptomes;
     }
 
+    /**
+     * Retorna una còpia del pacient amb les mateixes dades, inclòs el grau
+     * d'urgència.
+     *
+     * @return còpia del pacient
+     */
+    @Override
+    public Pacient copia() {
+        PacientCardiologia c = new PacientCardiologia(getCodi(), getNom(), getEdat(), getAlergia(), minutsSimptomes);
+        c.setGrauUrgencia(getGrauUrgencia());
+        return c;
+    }
 
 }

@@ -192,7 +192,7 @@ public class Main {
      * @param llista llista de pacients de la sala d'espera
      */
     private static void incrementarUrgencia(LlistaPacients llista) {
-        double x = llegirDoubleMin("Introdueix l'increment d'urgència: ", 0.0);
+        double x = llegirDoubleMinMax("Introdueix l'increment d'urgència: ", 0.0, 5.0);
         llista.incrementarUrgencia(x);
         System.out.println("S'han sumat " + x + " punts als pacients amb grau assignat.");
     }
@@ -445,17 +445,18 @@ public class Main {
 
     /**
      * Llegeix un número decimal per teclat comprovant que sigui un número vàlid
-     * i com a mínim min. Si el valor introduït és NaN o inferior a min, torna a
-     * demanar-lo.
+     * i que estigui entre min i max. Si el valor introduït és NaN o queda fora
+     * del rang, el torna a demanar.
      *
      * @param missatge text que es mostra a l'usuari
      * @param min      valor mínim permès
-     * @return el número decimal llegit (>= min)
+     * @param max      valor màxim permès
+     * @return el número decimal llegit (entre min i max)
      */
-    private static double llegirDoubleMin(String missatge, double min) {
+    private static double llegirDoubleMinMax(String missatge, double min, double max) {
         double valor = llegirDouble(missatge);
-        while (Double.isNaN(valor) || valor < min) {
-            System.out.println("El número no és vàlid, ha de ser com a mínim " + min + ".");
+        while (Double.isNaN(valor) || valor < min || valor > max) {
+            System.out.println("El número no és vàlid, ha d'estar entre " + min + " i " + max + ".");
             valor = llegirDouble(missatge);
         }
         return valor;

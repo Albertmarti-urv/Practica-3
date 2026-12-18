@@ -42,12 +42,13 @@ public class LlistaPacients implements Serializable {
      * Consulta el pacient d'una posició de la llista.
      *
      * @param pos posició a consultar (de 0 a getNumElem()-1)
-     * @return el pacient de la posició, o null si la posició no és vàlida
+     * @return una còpia del pacient de la posició, o null si la posició no és
+     *         vàlida
      */
     public Pacient getElement(int pos) {
         if (pos < 0 || pos >= nElem)
             return null;
-        return llista[pos];
+        return llista[pos].copia();
     }
 
     /**
@@ -75,7 +76,7 @@ public class LlistaPacients implements Serializable {
             // La sala ja és plena, no es pot afegir el pacient
             throw new SalaPlenaException(llista.length);
         }
-        llista[nElem] = p;// .copia
+        llista[nElem] = p.copia(); 
         nElem++;
     }
 
